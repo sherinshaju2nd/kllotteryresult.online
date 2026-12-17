@@ -1,17 +1,13 @@
-import { FirstPrize } from "@/components/DrawResult";
+import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
-import { getPrizeTiers } from "@/lib/prizes";
 import { site } from "@/lib/site";
 import { AboutBlock, DrawLine, FullResultLink, HomeFaq, NoResults, TodayStatus, PreviousResult } from "./blocks";
 
-/** KL site: the ticket checker is the hero; the latest result is a compact card under it. */
+/** KL site: the ticket checker is the hero; the full latest result sits in a card under it. */
 const KlHome = ({ data }: { data: HomeData }) => {
-  const topTiers = data.featured
-    ? getPrizeTiers(data.featured).filter(({ key }) => key === "2nd" || key === "3rd")
-    : [];
   return (
     <>
       <section className="hero">
@@ -30,19 +26,8 @@ const KlHome = ({ data }: { data: HomeData }) => {
             <>
               <DrawLine draw={data.featured} />
               <FirstPrize draw={data.featured} />
-              {topTiers.length > 0 && (
-                <dl className="mini-tiers">
-                  {topTiers.map(({ key, label, amount, tickets }) => (
-                    <div key={key}>
-                      <dt>
-                        {label} {amount}
-                      </dt>
-                      <dd>{tickets.join(", ")}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              <FullResultLink draw={data.featured} label="See all winning numbers" />
+              <PrizeTiers draw={data.featured} />
+              <FullResultLink draw={data.featured} label="Open this draw's page" />
             </>
           ) : (
             <NoResults data={data} />

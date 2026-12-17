@@ -571,25 +571,6 @@ thead th {
   font-size: 0.9rem;
 }
 
-.mini-tiers {
-  margin: 1.1rem 0 0;
-}
-
-.mini-tiers div + div {
-  margin-top: 0.5rem;
-}
-
-.mini-tiers dt {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.mini-tiers dd {
-  margin: 0;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 .match-list li {
   padding: 1rem 1.1rem;
   background: var(--surface);
