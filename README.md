@@ -22,3 +22,4 @@ npm run dev      # http://localhost:3103
 3. Add the domain kllotteryresult.online and make the bare domain primary (or set `SITE_URL` for `www`).
 4. Submit `/sitemap.xml` in Google Search Console.
 "# kllotteryresult.online" 
+"# kllotteryresult.online" 
