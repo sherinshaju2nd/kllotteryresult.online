@@ -20,10 +20,12 @@ export interface SiteConfig {
   monogram: string;
   seo: {
     homeTitle: string;
+    /** Opens the daily homepage title: "<phrase> 17.12.2026: Karunya Plus KN-654 Live". */
+    homePhrase: string;
     homeDescription: string;
     titleSuffix: string;
     keywords: string[];
-    /** "{lottery}" and "{date}" are replaced. */
+    /** "{lottery}", "{code}", "{date}" and "{numeric}" (16.12.2026) are replaced. */
     lotteryTitle: string;
     lotteryDescription: string;
     drawTitle: string;
@@ -32,6 +34,15 @@ export interface SiteConfig {
     upcomingTitle: string;
     upcomingDescription: string;
     upcomingLead: string;
+    /** Takes "{date}", "{numeric}" (16.12.2026) and "{weekday}". */
+    yesterdayTitle: string;
+    yesterdayDescription: string;
+    /** Takes "{month}". */
+    chartTitle: string;
+    chartDescription: string;
+    /** Takes "{year}". */
+    bumperTitle: string;
+    bumperDescription: string;
   };
   home: {
     heading: string;
@@ -55,22 +66,35 @@ export const site: SiteConfig = {
   colors: { brand: "#FFC928", brandDark: "#1A1723", accent: "#5B2A86", paper: "#FFFDF5", ink: "#1A1723" },
   monogram: "KL",
   seo: {
-    homeTitle: "KL Lottery Result Today – Check Your Ticket Number",
+    homeTitle: "KL Lottery Result Today Live 3 PM – Check Your Number",
+    homePhrase: "KL Lottery Result Today",
     homeDescription:
-      "KL lottery result today. Enter your Kerala lottery ticket number to check it against recent draws, or see the latest winning numbers.",
+      "KL lottery result today, live from 3 PM. Enter your Kerala lottery ticket number to check it, or see today's and yesterday's winning numbers.",
     titleSuffix: "KL Lottery Result",
-    keywords: ["kl lottery result", "kl lottery result today", "kerala lottery ticket check", "kl result check number"],
-    lotteryTitle: "{lottery} Result – KL Lottery Winning Numbers",
+    keywords: ["kl lottery result","kl lottery result today","kl lottery result yesterday","kl lottery result today live","kl lottery result chart","kl result today","kerala lottery ticket result"],
+    lotteryTitle: "{lottery} Result Today – KL Lottery Result",
     lotteryDescription:
       "Latest {lottery} KL lottery result. Check your {lottery} ticket number and browse earlier draws.",
     drawTitle: "{lottery} {code} Result {date} – KL Lottery",
     drawDescription:
-      "KL lottery {lottery} {code} winning numbers for {date}. Check your ticket against all prize tiers.",
-    upcomingTitle: "{lottery} {code} Result {date} – KL Lottery Draw Time and Countdown",
+      "KL lottery result {numeric}: {lottery} {code} winning numbers for {date}. Check your ticket against all prize tiers.",
+    upcomingTitle: "{lottery} {code} Result {date} – KL Lottery Draw Time",
     upcomingDescription:
       "KL lottery {lottery} {code} is drawn on {weekday}, {date} at {time}. Countdown to the draw, first prize {jackpot}, and a ticket check once the numbers are out.",
     upcomingLead:
       "{lottery} {code} is drawn on {weekday}, {date} at {time}. Come back after the draw to check your ticket number on this page.",
+    yesterdayTitle:
+      "KL Lottery Result Yesterday – {date}",
+    yesterdayDescription:
+      "KL lottery result yesterday ({numeric}): winning numbers of the {weekday} draw. Check your ticket number against yesterday's result.",
+    chartTitle:
+      "KL Lottery Result Chart {month}",
+    chartDescription:
+      "KL lottery result chart for {month}: date, lottery and first prize number of every draw this month.",
+    bumperTitle:
+      "KL Bumper Lottery {year} – Next Date and Ticket Price",
+    bumperDescription:
+      "KL bumper lottery {year}: next bumper date, ticket prices and past bumper results in one list.",
   },
   home: {
     heading: "KL lottery result",

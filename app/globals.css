@@ -861,7 +861,7 @@ h2 {
 
   .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     inset: auto 0 0 0;
     z-index: 10;
@@ -870,7 +870,8 @@ h2 {
   }
 
   .bottom-nav a {
-    padding: 0.85rem 0.25rem;
+    padding: 0.85rem 0.15rem;
+    font-size: 0.92rem;
     color: #ffc928;
     font-weight: 700;
     text-align: center;
@@ -1045,4 +1046,33 @@ h2 {
 a.sched-date {
   color: inherit;
   font-weight: 700;
+}
+
+/* Waiting for today's first number ---------------------------------------- */
+
+.awaiting {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  padding: 1.3rem 1.4rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.awaiting-title {
+  margin: 0.7rem 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  line-height: 1.15;
+}
+
+.awaiting p:last-child {
+  margin-bottom: 0;
+}
+
+.previous-links .btn {
+  margin-top: 1rem;
 }

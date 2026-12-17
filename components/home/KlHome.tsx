@@ -5,7 +5,7 @@ import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
 import { getPrizeTiers } from "@/lib/prizes";
 import { site } from "@/lib/site";
-import { AboutBlock, DrawLine, FullResultLink, HomeFaq, NoResults, TodayStatus } from "./blocks";
+import { AboutBlock, DrawLine, FullResultLink, HomeFaq, NoResults, TodayStatus, PreviousResult } from "./blocks";
 
 /** KL site: the ticket checker is the hero; the latest result is a compact card under it. */
 const KlHome = ({ data }: { data: HomeData }) => {
@@ -25,7 +25,7 @@ const KlHome = ({ data }: { data: HomeData }) => {
         <TodayStatus data={data} />
         <NextBumper bumper={data.nextBumper} />
         <section className="panel" aria-labelledby="latest-heading">
-          <h2 id="latest-heading">Latest result</h2>
+          <h2 id="latest-heading">{data.awaiting || data.todayDraw ? "Today's result" : "Latest result"}</h2>
           {data.featured ? (
             <>
               <DrawLine draw={data.featured} />
@@ -45,13 +45,14 @@ const KlHome = ({ data }: { data: HomeData }) => {
               <FullResultLink draw={data.featured} label="See all winning numbers" />
             </>
           ) : (
-            <NoResults />
+            <NoResults data={data} />
           )}
         </section>
         <section aria-labelledby="recent-heading">
           <h2 id="recent-heading">Earlier draws</h2>
           <ResultList draws={data.recent.slice(0, 8)} />
         </section>
+        <PreviousResult data={data} />
         <AboutBlock />
         <HomeFaq />
       </div>
