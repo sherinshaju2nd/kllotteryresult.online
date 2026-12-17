@@ -3,6 +3,7 @@ import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
+import { t } from "@/lib/i18n/t";
 import { site } from "@/lib/site";
 import { AboutBlock, DrawLine, FullResultLink, HomeFaq, NoResults, TodayStatus, PreviousResult } from "./blocks";
 
@@ -12,16 +13,16 @@ const KlHome = ({ data }: { data: HomeData }) => {
     <>
       <section className="hero">
         <div className="wrap">
-          <h1>{site.home.heading}</h1>
-          <p className="lead">{site.home.lead}</p>
-          <TicketForm label="Your ticket number" />
+          <h1>{t(site.home.heading)}</h1>
+          <p className="lead">{t(site.home.lead)}</p>
+          <TicketForm label={t("Your ticket number")} />
         </div>
       </section>
       <div className="wrap stack">
         <TodayStatus data={data} />
         <NextBumper bumper={data.nextBumper} />
         <section className="panel" aria-labelledby="latest-heading">
-          <h2 id="latest-heading">{data.awaiting || data.todayDraw ? "Today's result" : "Latest result"}</h2>
+          <h2 id="latest-heading">{t(data.awaiting || data.todayDraw ? "Today's result" : "Latest result")}</h2>
           {data.featured ? (
             <>
               <DrawLine draw={data.featured} />
@@ -34,7 +35,7 @@ const KlHome = ({ data }: { data: HomeData }) => {
           )}
         </section>
         <section aria-labelledby="recent-heading">
-          <h2 id="recent-heading">Earlier draws</h2>
+          <h2 id="recent-heading">{t("Earlier draws")}</h2>
           <ResultList draws={data.recent.slice(0, 8)} />
         </section>
         <PreviousResult data={data} />
