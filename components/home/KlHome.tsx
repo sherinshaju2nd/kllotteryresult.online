@@ -1,4 +1,5 @@
 import { FirstPrize } from "@/components/DrawResult";
+import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
@@ -22,6 +23,7 @@ const KlHome = ({ data }: { data: HomeData }) => {
       </section>
       <div className="wrap stack">
         <TodayStatus data={data} />
+        <NextBumper bumper={data.nextBumper} />
         <section className="panel" aria-labelledby="latest-heading">
           <h2 id="latest-heading">Latest result</h2>
           {data.featured ? (

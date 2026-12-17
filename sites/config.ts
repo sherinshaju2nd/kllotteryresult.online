@@ -28,6 +28,10 @@ export interface SiteConfig {
     lotteryDescription: string;
     drawTitle: string;
     drawDescription: string;
+    /** Before the draw. Also takes "{weekday}", "{time}" and "{jackpot}". */
+    upcomingTitle: string;
+    upcomingDescription: string;
+    upcomingLead: string;
   };
   home: {
     heading: string;
@@ -62,6 +66,11 @@ export const site: SiteConfig = {
     drawTitle: "{lottery} {code} Result {date} – KL Lottery",
     drawDescription:
       "KL lottery {lottery} {code} winning numbers for {date}. Check your ticket against all prize tiers.",
+    upcomingTitle: "{lottery} {code} Result {date} – KL Lottery Draw Time and Countdown",
+    upcomingDescription:
+      "KL lottery {lottery} {code} is drawn on {weekday}, {date} at {time}. Countdown to the draw, first prize {jackpot}, and a ticket check once the numbers are out.",
+    upcomingLead:
+      "{lottery} {code} is drawn on {weekday}, {date} at {time}. Come back after the draw to check your ticket number on this page.",
   },
   home: {
     heading: "KL lottery result",
