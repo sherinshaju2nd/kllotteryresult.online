@@ -72,7 +72,7 @@ const resultTitles = (lottery: Lottery, draw: Draw): { title: string; descriptio
     numeric: formatNumericDate(draw.draw_date),
   };
   // The winning ticket in the snippet answers the search before the click.
-  const ticket = hasFirstPrize(draw) ? ` ${t("First prize: {ticket}.", { ticket: draw.first.ticket })}` : "";
+  const ticket = hasFirstPrize(draw) ? ` ${t("1st prize ticket: {ticket}.", { ticket: draw.first.ticket })}` : "";
   return {
     title: fillTemplate(site.seo.drawTitle, values),
     description: `${fillTemplate(site.seo.drawDescription, values)}${ticket}`,
@@ -132,18 +132,18 @@ const describeDraw = (draw: Draw, lottery: Lottery): string => {
     ticket: first?.tickets[0],
     place,
   };
-  const opening = t("The {lottery} {code} draw was held on {weekday}, {date} ({numeric}).", values);
+  const opening = t("{lottery} {code} was drawn on {weekday}, {date} ({numeric}).", values);
   const firstLine = first
     ? t(
         place
-          ? "The first prize of {amount} went to ticket {ticket}, sold in {place}."
-          : "The first prize of {amount} went to ticket {ticket}.",
+          ? "Ticket {ticket}, sold in {place}, won the {amount} first prize."
+          : "Ticket {ticket} won the {amount} first prize.",
         values,
       )
-    : t("The first prize has not been announced yet.");
+    : t("The 1st prize is not out yet.");
   const totals =
     total > 1
-      ? ` ${t("This result lists {numbers} across {tiers}.", {
+      ? ` ${t("In all, {numbers} won, spread over {tiers}.", {
           numbers: tCount(total, "{count} winning number", "{count} winning numbers"),
           tiers: tCount(tiers.length, "{count} prize tier", "{count} prize tiers"),
         })}`
@@ -206,9 +206,9 @@ const DrawPage = async ({ params }: DrawPageProps) => {
             <p>{describeDraw(draw, lottery)}</p>
             <p>
               {t(
-                "Prizes from the 4th tier down are four-digit numbers and apply to tickets of every series. Compare your ticket with the Kerala Government Gazette result before claiming.",
+                "From the 4th prize down, the winning numbers are four digits and count for every series. Before you claim, check your ticket against the Kerala Government Gazette result.",
               )}
-              {hasFirstPrize(draw) ? "" : ` ${t("This page updates as more numbers are announced.")}`}
+              {hasFirstPrize(draw) ? "" : ` ${t("More numbers are added to this page as they are read out.")}`}
             </p>
           </section>
           <Faq

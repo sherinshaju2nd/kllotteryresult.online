@@ -51,7 +51,7 @@ const BumperPage = async ({ params }: PageProps) => {
 
   const faq: FaqItem[] = [
     {
-      q: t("When is the next Kerala bumper lottery draw?"),
+      q: t("When is the next KL bumper draw?"),
       a: next
         ? t(
             "Next up is the {lottery} on {date}, with the draw at {time}. Its first prize is {jackpot} and a ticket costs {price}.",
@@ -66,21 +66,21 @@ const BumperPage = async ({ params }: PageProps) => {
         : t("No KL bumper date has been announced yet. We add it here the day the department confirms it."),
     },
     {
-      q: t("How many bumper lotteries does Kerala have in a year?"),
+      q: t("How many bumper lotteries does Kerala run each year?"),
       a: t("Six: {list}.", { list: BUMPER_LOTTERIES.map(({ name }) => t(name)).join(", ") }),
     },
     {
-      q: t("What is the ticket price of Kerala bumper lotteries?"),
-      a: t("{list}. Prices can change with each year's edition.", {
+      q: t("How much does a Kerala bumper ticket cost?"),
+      a: t("{list}. The price can change from one year's edition to the next.", {
         list: BUMPER_LOTTERIES.map(({ name, ticketPrice }) => `${t(name)} ${ticketPrice}`).join(", "),
       }),
     },
     {
-      q: t("Which Kerala bumper lottery has the biggest first prize?"),
-      a: t("The {lottery}, with a first prize of {jackpot}.", { lottery: biggest.name, jackpot: biggest.jackpot }),
+      q: t("Which Kerala bumper pays the largest first prize?"),
+      a: t("It is the {lottery}, whose first prize is {jackpot}.", { lottery: biggest.name, jackpot: biggest.jackpot }),
     },
     {
-      q: t("What time are Kerala bumper lottery results announced?"),
+      q: t("At what time do Kerala bumper results come out?"),
       a: t(
         "KL bumper numbers are drawn from {time} IST at Gorky Bhavan in Thiruvananthapuram. That day's weekly lottery is skipped, so the bumper is the only draw.",
         { time: startTime },
@@ -197,7 +197,7 @@ const BumperPage = async ({ params }: PageProps) => {
 
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">{t("Kerala bumper lottery result chart")}</h2>
-        <ResultList draws={results} emptyText={t("No bumper result has been published here yet.")} />
+        <ResultList draws={results} emptyText={t("No bumper result is on this site yet.")} />
       </section>
 
       <Faq heading={t("Kerala bumper lottery questions")} items={faq} />

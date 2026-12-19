@@ -165,7 +165,7 @@ export const site: SiteConfig = {
         a: "No. Kerala lottery tickets are paper tickets sold by licensed agents and sellers in Kerala. Sites or apps offering online tickets or guaranteed numbers are not official.",
       },
       {
-        q: "How many days do I have to claim a prize?",
+        q: "How long do I have to claim a KL lottery prize?",
         a: "Normally 30 days from the draw date. Check the department's current rules well before that deadline.",
       },
       {

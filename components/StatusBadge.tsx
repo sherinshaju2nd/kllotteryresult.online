@@ -45,7 +45,7 @@ export const describePostponed = (entry: PostponedDraw, lotteryName: string): st
   const reason = entry.reason?.trim() ? ` (${titleCase(entry.reason)})` : "";
   const moved =
     entry.rescheduled_date && entry.rescheduled_date !== entry.draw_date
-      ? ` ${t("New draw date: {date}.", { date: formatDate(entry.rescheduled_date) })}`
+      ? ` ${t("The draw moves to {date}.", { date: formatDate(entry.rescheduled_date) })}`
       : "";
   return `${what}${reason}.${moved}`;
 };

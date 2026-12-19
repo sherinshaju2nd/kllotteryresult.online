@@ -52,7 +52,7 @@ export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
     event: {
       "@type": "Event",
       name: t("{name} lottery draw", values),
-      description: t("{lottery} draw of {date}, first prize {jackpot}.", {
+      description: t("The {lottery} draw on {date}, with a first prize of {jackpot}.", {
         lottery: todayLottery.name,
         date: values.date,
         jackpot: todayLottery.jackpot,

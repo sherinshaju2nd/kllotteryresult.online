@@ -160,7 +160,7 @@ const LotteriesPage = async ({ params }: PageProps) => {
                   {nameMl}
                 </span>
                 <span className="lc-meta">
-                  {t("Every {day} · top prize {jackpot} · {price}", { day, jackpot, price: ticketPrice })}
+                  {t("{day} · first prize {jackpot} · ticket {price}", { day, jackpot, price: ticketPrice })}
                 </span>
                 {mark ? (
                   <span className="lc-next">

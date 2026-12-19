@@ -6,7 +6,7 @@ const NotFound = () => (
     <header className="page-head">
       <h1>{t("Page not found")}</h1>
       <p className="lead">
-        {t("There is no page at this address. The draw may not exist, or the link may be mistyped.")}
+        {t("Nothing is at this address. The draw may not exist, or the link may have a typo.")}
       </p>
     </header>
     <p>

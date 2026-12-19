@@ -11,7 +11,7 @@ interface PageProps {
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   await initLocale(params);
-  return pageMetadata({ title: t("Disclaimer"), description: `${site.name} is an independent results website: not official, no ticket sales, no predictions. Always verify results with the Kerala Government Gazette.`, path: "/disclaimer" });
+  return pageMetadata({ title: t("Disclaimer"), description: `${site.name} is an independent KL results website. It is not official, sells no tickets and makes no predictions. Always check results with the Kerala Government Gazette.`, path: "/disclaimer" });
 };
 
 const DisclaimerPage = async ({ params }: PageProps) => {
@@ -22,12 +22,12 @@ const DisclaimerPage = async ({ params }: PageProps) => {
     path="/disclaimer"
     updated={LEGAL_UPDATED}
     numbered
-    closing="Thank you for visiting. Please verify every lottery result through official government sources before making any decision."
+    closing="Thanks for visiting. Before you make any decision, check every lottery result with official government sources."
     sections={[
       {
         paragraphs: [
-          `The information on ${site.name} is provided for general information only. Our aim is to help visitors find Kerala lottery results, winning numbers, prize details and draw schedules in a simple way.`,
-          "We make reasonable efforts to keep the information clear, accurate and current, but we do not guarantee that it is always complete, accurate or up to date. By using this website you accept the terms of this Disclaimer.",
+          `Everything on ${site.name} is general information only. We aim to make Kerala lottery results, winning numbers, prize details and draw schedules easy to find.`,
+          "We try hard to keep the information clear, correct and current, but we cannot guarantee it is always complete, accurate or up to date. Using this website means you accept the terms of this Disclaimer.",
         ],
       },
       {
@@ -40,65 +40,65 @@ const DisclaimerPage = async ({ params }: PageProps) => {
       {
         heading: "No ticket sales or distribution",
         paragraphs: [
-          "We do not sell, buy, distribute or promote the sale of Kerala lottery tickets or any other lottery tickets. We take no part in ticket transactions, draw operations, prize distribution or payment collection, and we never ask for a purchase fee or registration charge.",
-          "Under the Lotteries (Regulation) Act, 1998, only State Governments may organise lotteries, and the Kerala Paper Lotteries (Regulation) Rules, 2005 govern how Kerala's lotteries are run. Kerala State lottery tickets are physical paper tickets sold by authorised agents; they are not sold online. Anyone offering Kerala lottery tickets online is not acting for this website or for the lottery department.",
+          "We neither sell, buy or distribute Kerala lottery tickets or any other lottery tickets, nor promote their sale. We play no part in ticket sales, running draws, paying prizes or collecting payments, and we never ask for a purchase fee or registration charge.",
+          "The Lotteries (Regulation) Act, 1998 allows only State Governments to organise lotteries, and Kerala's lotteries are run under the Kerala Paper Lotteries (Regulation) Rules, 2005. Kerala State lottery tickets are paper tickets sold by authorised agents, not online. Anyone selling Kerala lottery tickets online acts neither for this website nor for the lottery department.",
         ],
       },
       {
         heading: "Verifying results",
         paragraphs: [
-          "There may be occasional errors, technical problems, delays or differences between what this website shows and official records. Verify all winning numbers, prize amounts and eligibility through the Kerala Government Gazette and announcements of the Directorate of Kerala State Lotteries. The official record is always final.",
+          "From time to time there may be errors, technical problems, delays or differences between this website and the official records. Check every winning number, prize amount and eligibility rule with the Kerala Government Gazette and the announcements of the Directorate of Kerala State Lotteries. The official record is always the final word.",
         ],
-        note: "This website must not be treated as an official source for confirming a win or claiming a prize.",
+        note: "Do not treat this website as an official source for confirming a win or claiming a prize.",
       },
       {
         heading: "Accuracy and updates",
         paragraphs: [
-          "Lottery information can change, and updates may not appear here immediately after an official announcement. Expected draw numbers and prize structures shown before a draw are based on earlier draws and can differ from the actual draw. We may update, correct or remove content at any time without notice.",
+          "Lottery details can change, and an official announcement may not be reflected here straight away. Expected draw numbers and prize structures shown before a draw come from earlier draws and may differ from the real one. We can update, correct or remove content at any time without notice.",
         ],
       },
       {
         heading: "No predictions, no guarantee of winning",
         paragraphs: [
-          "Lottery results depend on chance. This website does not predict results, publish guessing or lucky numbers, or promise that anyone will win. Past results, result charts and prize information must not be read as a forecast of future draws.",
-          "We do not encourage anyone to spend money on lottery tickets because of information published here.",
+          "Every lottery result is down to chance. We do not predict results, publish guessing or lucky numbers, or promise anyone a win. Past results, result charts and prize details are not a forecast of any future draw.",
+          "Nothing published here is meant to encourage anyone to spend money on lottery tickets.",
         ],
       },
       {
         heading: "Limitation of liability",
-        paragraphs: ["We are not responsible for any direct or indirect loss, damage or inconvenience arising from:"],
+        paragraphs: ["We accept no responsibility for any direct or indirect loss, damage or inconvenience caused by:"],
         list: [
-          "errors, inaccuracies or omissions in published lottery information;",
-          "delays in updating results or announcements;",
-          "decisions made on the basis of information on this website;",
-          "differences between our information and official government records;",
-          "losses from buying lottery tickets or taking part in a lottery;",
-          "technical interruptions or the website being unavailable.",
+          "errors, inaccuracies or gaps in the lottery information we publish;",
+          "results or announcements being updated late;",
+          "any decision based on information on this website;",
+          "our information differing from official government records;",
+          "losses from buying lottery tickets or taking part in any lottery;",
+          "technical interruptions, or the website not being available.",
         ],
-        after: ["Visitors are responsible for verifying information independently before relying on it."],
+        after: ["Before relying on any information, visitors must verify it independently."],
       },
       {
         heading: "External links",
         paragraphs: [
-          "This website may link to external websites, including official government sites. We do not control them and are not responsible for their accuracy, availability, security or privacy practices. Visiting them is at your own discretion.",
+          "Some links lead to external websites, official government sites among them. They are outside our control, and we are not responsible for their accuracy, availability, security or privacy practices. You visit them at your own discretion.",
         ],
       },
       {
-        heading: "Age restriction (18+) and responsible use",
+        heading: "Responsible use and age limit (18+)",
         paragraphs: [
-          "Content on this website is intended only for adults aged 18 and over. Lottery participation involves financial risk and there is no guarantee of a prize. Do not borrow money to buy tickets, and do not make financial commitments based on lottery information. This website offers no financial or investment advice.",
+          "This website is meant only for adults aged 18 or over. Taking part in a lottery carries financial risk, and no prize is ever guaranteed. Never borrow money for tickets or make financial commitments because of lottery information. We give no financial or investment advice.",
         ],
       },
       {
         heading: "Copyright",
         paragraphs: [
-          "Original text, design and other material on this website may not be reproduced, republished or used commercially without permission, except where the law allows. Names and marks belonging to government departments or third parties remain the property of their owners; their mention here does not imply any partnership or endorsement.",
+          "Except where the law allows it, the original text, design and other material on this website may not be copied, republished or used commercially without our permission. Names and marks of government departments or third parties belong to their owners, and mentioning them here does not suggest any partnership or endorsement.",
         ],
       },
       {
         heading: "Changes to this Disclaimer",
         paragraphs: [
-          "We may revise this Disclaimer when our website or applicable requirements change. Changes are published on this page, and continued use of the website means you accept the updated Disclaimer to the extent the law permits.",
+          "This Disclaimer may be revised when our website or the rules that apply to it change. Any change is published on this page, and if you keep using the website you accept the updated Disclaimer, as far as the law permits.",
         ],
       },
     ]}

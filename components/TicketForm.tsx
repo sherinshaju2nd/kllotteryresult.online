@@ -24,7 +24,7 @@ const TicketForm = ({ defaultValue = "", label }: { defaultValue?: string; label
         {t("Check ticket")}
       </button>
     </div>
-    <p className="ticket-form-hint">{t("Series and six digits, or just the last four digits.")}</p>
+    <p className="ticket-form-hint">{t("Two letters and six digits, or only the last four digits.")}</p>
   </form>
 );
 

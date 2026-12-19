@@ -11,7 +11,7 @@ interface PageProps {
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   await initLocale(params);
-  return pageMetadata({ title: t("Terms and conditions"), description: `The terms that apply when you use ${site.name}: information only, not an official source, 18+ only, and the limits of our liability.`, path: "/terms" });
+  return pageMetadata({ title: t("Terms and conditions"), description: `The terms for using ${site.name}: it is for information only, it is not an official source, it is for 18+ only, and our liability is limited.`, path: "/terms" });
 };
 
 const TermsPage = async ({ params }: PageProps) => {
@@ -22,18 +22,18 @@ const TermsPage = async ({ params }: PageProps) => {
     path="/terms"
     updated={LEGAL_UPDATED}
     numbered
-    closing={`By using ${site.name}, you confirm that you have read, understood and agree to these Terms and Conditions.`}
+    closing={`Using ${site.name} confirms that you have read and understood these Terms and Conditions and agree to them.`}
     sections={[
       {
         paragraphs: [
-          `Welcome to ${site.name} ("we", "us" or "our"). These Terms and Conditions ("Terms") govern your access to and use of the website ${site.domain} (the "Service"). By using the Service you agree to these Terms. If you do not agree, please do not use the Service.`,
+          `Welcome to ${site.name} ("we", "us" or "our"). Your access to and use of the website ${site.domain} (the "Service") are governed by these Terms and Conditions ("Terms"). Using the Service means you agree to these Terms; if you do not agree, please do not use it.`,
         ],
       },
       {
         heading: "Informational purpose only",
         paragraphs: [
-          "The Service is provided for information only. It shows Kerala State lottery draw results, the draw schedule, upcoming draw dates and a ticket number check.",
-          "We do not sell lottery tickets, arrange ticket purchases, accept bets or pay prize claims. Nothing on the Service is a ticket, a claim form or proof of a prize.",
+          "The Service is for information only. It shows Kerala State lottery results, the draw schedule, upcoming draw dates and a ticket number check.",
+          "We do not sell lottery tickets, arrange ticket purchases, take bets or pay prize claims. Nothing on the Service is a ticket, a claim form or proof that a prize was won.",
         ],
       },
       {
@@ -45,47 +45,47 @@ const TermsPage = async ({ params }: PageProps) => {
       {
         heading: "Accuracy of results",
         paragraphs: [
-          "We work to publish results quickly and correctly. Results can still be affected by data-entry mistakes, delays in updating, technical faults or outages. Draw numbers shown before a draw (for example an expected draw number) are estimates.",
+          "We aim to publish results fast and accurately. Even so, typing mistakes, late updates, technical faults or outages can affect them. Any draw number shown before a draw (such as an expected draw number) is an estimate.",
         ],
-        note: "Important: results shown on the Service must not be treated as final. Verify every winning ticket against the result published in the Kerala Government Gazette by the Directorate of Kerala State Lotteries before you claim a prize or discard a ticket. We accept no liability for loss caused by incorrect or delayed data.",
+        note: "Important: no result shown on the Service is final. Before you claim a prize or throw a ticket away, check every winning ticket against the result the Directorate of Kerala State Lotteries publishes in the Kerala Government Gazette. We accept no liability for loss caused by wrong or late data.",
       },
       {
         heading: "Ticket number check",
         paragraphs: [
-          "The ticket check compares the number you type with the published results of recent draws. A match is a guide only: it counts only if your ticket is for that lottery and that draw date, and only the official result decides whether a ticket has won.",
+          "The ticket check matches the number you type against the published results of recent draws. A match is only a guide: it counts only if your ticket is for that lottery and draw date, and whether a ticket has won is decided by the official result alone.",
         ],
       },
       {
         heading: "Who may use the Service (18+)",
         paragraphs: [
-          "You must be at least 18 years old, or the legal age for lottery-related content where you live, to use the Service. By using it you confirm that you meet this requirement. Lottery participation is not lawful in every Indian state; you are responsible for following the law where you are.",
+          "To use the Service you must be 18 or older, or the legal age for lottery-related content where you live, and using it confirms that you are. Taking part in lotteries is not legal in every Indian state, and it is your responsibility to follow the law where you are.",
         ],
       },
       {
         heading: "Acceptable use",
         list: [
-          "Use the Service for personal, non-commercial purposes.",
-          "Do not copy the Service in bulk by automated means, or republish its pages as your own.",
-          "Do not use the Service to mislead anyone about a result or about who operates it.",
-          "Do not attempt to disrupt the Service or gain access to systems behind it.",
+          "Use the Service only for personal, non-commercial purposes.",
+          "Do not copy the Service in bulk with automated tools, or republish its pages as if they were yours.",
+          "Do not use the Service to mislead anyone about a result or about who runs it.",
+          "Do not try to disrupt the Service or get into the systems behind it.",
         ],
       },
       {
         heading: "Intellectual property",
         paragraphs: [
-          "The design, logo, layout, text and software of the Service belong to us or our licensors and are protected by copyright and other laws. The draw results themselves are published by the Directorate of Kerala State Lotteries; we claim no ownership of them.",
+          "The Service's design, logo, layout, text and software are owned by us or our licensors and protected by copyright and other laws. The draw results are published by the Directorate of Kerala State Lotteries, and we claim no ownership of them.",
         ],
       },
       {
         heading: "Limitation of liability",
         paragraphs: [
-          `To the fullest extent permitted by law, ${site.name} and the people who run it are not liable for any direct, indirect, incidental or consequential loss arising from your use of, or inability to use, the Service, including any decision made on the basis of a result shown here.`,
+          `As far as the law permits, neither ${site.name} nor the people who run it are liable for any direct, indirect, incidental or consequential loss that comes from using the Service, or from being unable to use it, including any decision based on a result shown here.`,
         ],
       },
       {
         heading: "Third-party links",
         paragraphs: [
-          "The Service may link to other websites, including official government sites. We do not control those sites and are not responsible for their content, terms or privacy practices.",
+          "The Service may contain links to other websites, official government sites among them. Those sites are outside our control, and we are not responsible for their content, terms or privacy practices.",
         ],
       },
       {
@@ -96,7 +96,7 @@ const TermsPage = async ({ params }: PageProps) => {
       },
       {
         heading: "Contact us",
-        paragraphs: [`Questions about these Terms can be sent to ${CONTACT_EMAIL}.`],
+        paragraphs: [`Send any questions about these Terms to ${CONTACT_EMAIL}.`],
       },
     ]}
   >

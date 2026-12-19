@@ -112,7 +112,7 @@ const prizeRows = (draw: Draw | null, reference: Draw | null, lottery: Lottery, 
 
 const BUMPER_SEASONS: ReadonlyArray<{ name: string; when: string; note: string }> = [
   { name: "Christmas New Year Bumper", when: "January – February", note: "2026-27 edition (BR-113): ₹25 crore top prize, drawn 1 February 2027" },
-  { name: "Summer Bumper", when: "March", note: "Check the department's notice for this year's edition" },
+  { name: "Summer Bumper", when: "March", note: "See this year's edition in the department's notice" },
   { name: "Vishu Bumper", when: "April – May", note: "2026 edition (BR-109): ₹12 crore top prize, drawn 23 May 2026" },
   { name: "Monsoon Bumper", when: "June – July", note: "2026 edition (BR-110): ₹10 crore top prize" },
   { name: "Thiruvonam (Onam) Bumper", when: "September – early October", note: "2026 edition: ₹30 crore top prize, drawn 26 September 2026" },
