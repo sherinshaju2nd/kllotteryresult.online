@@ -54,7 +54,7 @@ const BumperPage = async ({ params }: PageProps) => {
       q: t("When is the next Kerala bumper lottery draw?"),
       a: next
         ? t(
-            "The next announced bumper is the {lottery}, drawn on {date} at {time}. First prize {jackpot}, ticket price {price}.",
+            "Next up is the {lottery} on {date}, with the draw at {time}. Its first prize is {jackpot} and a ticket costs {price}.",
             {
               lottery: next.lottery.name,
               date: formatDate(next.date),
@@ -63,7 +63,7 @@ const BumperPage = async ({ params }: PageProps) => {
               price: next.lottery.ticketPrice,
             },
           )
-        : t("No bumper draw date is announced at the moment. The date is added here as soon as the department publishes it."),
+        : t("No KL bumper date has been announced yet. We add it here the day the department confirms it."),
     },
     {
       q: t("How many bumper lotteries does Kerala have in a year?"),
@@ -82,7 +82,7 @@ const BumperPage = async ({ params }: PageProps) => {
     {
       q: t("What time are Kerala bumper lottery results announced?"),
       a: t(
-        "Bumper draws start at {time} Indian time at Gorky Bhavan, Thiruvananthapuram. On a bumper day the bumper is drawn in place of that day's weekly lottery.",
+        "KL bumper numbers are drawn from {time} IST at Gorky Bhavan in Thiruvananthapuram. That day's weekly lottery is skipped, so the bumper is the only draw.",
         { time: startTime },
       ),
     },
@@ -136,7 +136,7 @@ const BumperPage = async ({ params }: PageProps) => {
               </div>
             </article>
           ) : (
-            <p className="kb-none">{t("No bumper draw date is announced at the moment. The date is added here as soon as the department publishes it.")}</p>
+            <p className="kb-none">{t("No KL bumper date has been announced yet. We add it here the day the department confirms it.")}</p>
           )}
         </div>
       </section>
