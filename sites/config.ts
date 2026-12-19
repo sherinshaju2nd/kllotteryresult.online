@@ -36,6 +36,12 @@ export interface SiteConfig {
     /** Opens the daily homepage title: "<phrase> 17.12.2026: Karunya Plus KN-654 Live". */
     homePhrase: string;
     homeDescription: string;
+    /**
+     * The homepage title and description of the day. Take "{phrase}", "{dashed}" (19-12-2026),
+     * "{numeric}" (19.12.2026), "{weekday}", "{date}", "{time}" and "{name}" (Karunya KR-780).
+     */
+    homeDatedTitle: string;
+    homeDatedDescription: string;
     titleSuffix: string;
     keywords: string[];
     /** "{lottery}", "{code}", "{date}" and "{numeric}" (16.12.2026) are replaced. */
@@ -84,6 +90,9 @@ export const site: SiteConfig = {
     homePhrase: "KL Lottery Result Today",
     homeDescription:
       "KL lottery result today, live from 3 PM. Enter your Kerala lottery ticket number to check it, or see today's and yesterday's winning numbers.",
+    homeDatedTitle: "{phrase} {dashed} – {name} Live",
+    homeDatedDescription:
+      "KL lottery result today {numeric} ({weekday}): {name} live from {time}. Check your number and see yesterday's KL result with every prize.",
     titleSuffix: "KL Lottery Result",
     keywords: ["kl lottery result","kl lottery result today","kl lottery result yesterday","kl lottery result today live","kl lottery result chart","kl result today","kerala lottery ticket result"],
     lotteryTitle: "{lottery} Result Today – KL Lottery Result",
@@ -112,15 +121,25 @@ export const site: SiteConfig = {
   },
   home: {
     heading: "KL lottery result",
-    lead: "Enter your ticket number and we will check it against the recent draws.",
+    lead: "Type your ticket number: we check it against today's KL draw and the last five weeks.",
     aboutHeading: "How the ticket check works",
     aboutParagraphs: [
       "Type the full ticket number with its series, for example DN 814011. We compare it with the first, second, third and consolation prizes, which need an exact match.",
       "We also compare the last four digits with the lower prize tiers. Those prizes go to every ticket ending in the winning digits, in any series.",
       "No result yet for today? The draw starts at 3:00 PM and the numbers appear here as they are published. A match on this site is a guide only, so confirm it with the Gazette result or an authorised agent before you claim.",
     ],
-    faqHeading: "Quick answers",
+    faqHeading: "KL lottery result: quick answers",
+    // {lottery}, {code}, {weekday}, {date} and {time} are today's draw (see getHomeFaq).
+    // "Jackpot" only ever means the first prize of a draw, never the name of a lottery.
     faq: [
+      {
+        q: "Which KL lottery is drawn today?",
+        a: "Today, {weekday} {date}, it is {lottery} {code}. Numbers start coming in at {time}, and the prize table on this page fills in as they are read out.",
+      },
+      {
+        q: "What time does the KL result come out?",
+        a: "The draw starts at {time}. The first prize is usually out within minutes, and the lower prizes follow over roughly the next hour.",
+      },
       {
         q: "What does KL lottery mean?",
         a: "KL is the short code for Kerala. KL lottery is simply another name people use for the Kerala State lottery.",
@@ -136,6 +155,26 @@ export const site: SiteConfig = {
       {
         q: "My number matched. What now?",
         a: "Sign the back of the ticket and keep it safe. Prizes up to ₹5,000 are paid by any authorised agent. Larger prizes go to the lottery office or a bank, with ID proof.",
+      },
+      {
+        q: "Is there a lottery called KL jackpot?",
+        a: "No. \"Jackpot\" is only a nickname for the first prize of a Kerala State lottery draw, such as today's {lottery}. The lotteries are run by the Government of Kerala; this website only publishes their results.",
+      },
+      {
+        q: "Can I buy a KL lottery ticket online?",
+        a: "No. Kerala lottery tickets are paper tickets sold by licensed agents and sellers in Kerala. Sites or apps offering online tickets or guaranteed numbers are not official.",
+      },
+      {
+        q: "How many days do I have to claim a prize?",
+        a: "Normally 30 days from the draw date. Check the department's current rules well before that deadline.",
+      },
+      {
+        q: "When did Kerala start its state lottery?",
+        a: "The Kerala State Lotteries Department was formed in 1967 and its first ticket went on sale on 1 November 1967, Kerala Piravi day.",
+      },
+      {
+        q: "Is kllotteryresult.online an official website?",
+        a: "No. It is an independent site, separate from the Kerala State Lotteries Department. Always confirm a win on the official result or in the Kerala Government Gazette.",
       },
     ],
   },
