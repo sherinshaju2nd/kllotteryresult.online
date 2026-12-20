@@ -86,16 +86,16 @@ export const site: SiteConfig = {
   layout: { tiers: "blocks", weekStrip: false, sidebar: false, bottomNav: true, notice: false },
   monogram: "KL",
   seo: {
-    homeTitle: "KL Lottery Result Today Live 3 PM – Check Your Number",
+    homeTitle: "LIVE KL Lottery Result Today 3 PM – Check Your Number",
     homePhrase: "KL Lottery Result Today",
     homeDescription:
       "KL lottery result today, live from 3 PM. Enter your Kerala lottery ticket number to check it, or see today's and yesterday's winning numbers.",
-    homeDatedTitle: "{phrase} {dashed} – {name} Live",
+    homeDatedTitle: "LIVE {phrase} {dashed} – {name}",
     homeDatedDescription:
-      "KL lottery result today {numeric} ({weekday}): {name} live from {time}. Check your number and see yesterday's KL result with every prize.",
+      "KL lottery result today {numeric} ({weekday}): {name} live from {time}. Kerala lottery result with every prize, check your number, and yesterday's KL result.",
     titleSuffix: "KL Lottery Result",
-    keywords: ["kl lottery result","kl lottery result today","kl lottery result yesterday","kl lottery result today live","kl lottery result chart","kl result today","kerala lottery ticket result"],
-    lotteryTitle: "{lottery} Result Today – KL Lottery Result",
+    keywords: ["kl lottery result","kl lottery result today","kl lottery results today","kl lottery result today live","kl lottery live","kl lottery today","kl result today","kl lottery result yesterday","kl lottery result chart","kl lottery chart","kl jackpot result","kerala lottery result today","kerala lottery result today live","kerala lottery ticket result","kerala lottery check"],
+    lotteryTitle: "{lottery} Result Today Live – KL Lottery Result",
     lotteryDescription:
       "Latest {lottery} KL lottery result. Check your {lottery} ticket number and browse earlier draws.",
     drawTitle: "{lottery} {code} Result {date} – KL Lottery",
