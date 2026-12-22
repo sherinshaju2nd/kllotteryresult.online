@@ -3,17 +3,20 @@ import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
 import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR, pageMetadata, site } from "@/lib/site";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return pageMetadata({ title: t("Privacy policy"), description: `What ${site.name} collects when you visit, what it is used for, which service providers are involved and what your rights are.`, path: "/privacy-policy" });
 };
 
 const PrivacyPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return (
   <InfoPage
