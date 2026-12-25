@@ -1,0 +1,96 @@
+/* ==========================================================================
+   The first prize as a 3D object: chunky blocks that drop into a row
+   Arrival is CSS only. Leaning and the tap replay come from components/PrizeMotion.tsx,
+   which writes --rx / --ry (degrees) on the card.
+   ========================================================================== */
+
+.first[data-prize] {
+  container-type: inline-size;
+  transform: perspective(56rem) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc((var(--ry, 0) + var(--spin, 0)) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.first[data-prize] .first-number {
+  margin: 0.55rem 0;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.pn {
+  /* One character cell: the card's width shared by eight characters and a gap. */
+  --u: min(calc(100cqw / 9.6), 3.4rem);
+  display: flex;
+  align-items: center;
+}
+
+.pn-gap {
+  flex: none;
+  width: calc(var(--u) * 0.45);
+  overflow: hidden;
+  color: transparent;
+}
+
+.pn-c {
+  flex: none;
+}
+
+.first[data-prize] {
+  box-shadow:
+    0 6px 0 #1a1723,
+    0 22px 30px -16px rgba(26, 23, 35, 0.7);
+}
+
+.pn {
+  gap: calc(var(--u) * 0.09);
+  padding-block: calc(var(--u) * 0.1) calc(var(--u) * 0.3);
+  transform: rotateX(14deg);
+  transform-style: preserve-3d;
+}
+
+/* A block: bright face, with its side showing underneath. */
+.pn-c {
+  display: grid;
+  place-items: center;
+  width: var(--u);
+  height: calc(var(--u) * 1.16);
+  border: 2px solid #1a1723;
+  border-radius: calc(var(--u) * 0.2);
+  background: linear-gradient(180deg, #ffe07a, #ffc928 55%);
+  color: #1a1723;
+  font-size: calc(var(--u) * 0.78);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.75),
+    0 calc(var(--u) * 0.17) 0 #b98a05,
+    0 calc(var(--u) * 0.17) 0 2px #1a1723,
+    0 calc(var(--u) * 0.42) calc(var(--u) * 0.3) calc(var(--u) * -0.12) rgba(0, 0, 0, 0.6);
+  animation: block-in 0.55s cubic-bezier(0.3, 1.55, 0.5, 1) backwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+.pn-c:nth-child(odd) {
+  transform: rotate(-2.5deg);
+}
+
+.pn-c:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.pn-c[data-kind="letter"] {
+  background: linear-gradient(180deg, #ffffff, #f1e9ff 55%);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    0 calc(var(--u) * 0.17) 0 #b79bd6,
+    0 calc(var(--u) * 0.17) 0 2px #1a1723,
+    0 calc(var(--u) * 0.42) calc(var(--u) * 0.3) calc(var(--u) * -0.12) rgba(0, 0, 0, 0.6);
+}
+
+@keyframes block-in {
+  from {
+    transform: translateY(-170%) rotate(-28deg);
+  }
+}

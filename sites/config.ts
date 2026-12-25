@@ -24,8 +24,6 @@ export interface SiteConfig {
     weekStrip: boolean;
     /** Standing list of lotteries beside the page. */
     sidebar: boolean;
-    /** Fixed navigation bar at the bottom on phones. */
-    bottomNav: boolean;
     /** "Not the official site" line above the header. */
     notice: boolean;
   };
@@ -83,7 +81,7 @@ export const site: SiteConfig = {
   tagline: "Type your number. See if it won.",
   slugSuffix: "-result",
   colors: { brand: "#FFC928", brandDark: "#1A1723", accent: "#5B2A86", paper: "#FFFDF5", ink: "#1A1723" },
-  layout: { tiers: "blocks", weekStrip: false, sidebar: false, bottomNav: true, notice: false },
+  layout: { tiers: "blocks", weekStrip: false, sidebar: false, notice: false },
   monogram: "KL",
   seo: {
     homeTitle: "LIVE KL Lottery Result Today 3 PM – Check Your Number",

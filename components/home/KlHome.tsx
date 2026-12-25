@@ -2,6 +2,7 @@ import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
+import ScreenTabs from "@/components/ScreenTabs";
 import type { HomeData } from "@/lib/home";
 import { formatWeekday } from "@/lib/i18n/format";
 import { t } from "@/lib/i18n/t";
@@ -9,6 +10,7 @@ import { site } from "@/lib/site";
 import { addDays, formatNumericDate } from "@/lib/time";
 import { DrawLine, FullResultLink, HomeFaq, NoResults, TodayDrawCard, TodayStatus } from "./blocks";
 import KlGuide, { KlDisclaimer, KlTicketReading } from "./KlGuide";
+import { screenTab } from "@/lib/screenTabs";
 
 /**
  * "KL Lottery Result Today 19-12-2026 (Saturday): Karunya KR-780 – Check Your Number".
@@ -22,6 +24,14 @@ const KlHeading = ({ data: { today, todayLottery, todayCode } }: { data: HomeDat
   </h1>
 );
 
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("result", t("Result")),
+  screenTab("draw", t("Details"), ["kl-table-heading", "glance-heading", "official-heading", "payout-heading"]),
+  screenTab("recent", t("Recent"), ["recent-heading", "past-heading"]),
+  screenTab("guide", t("Guide"), ["read-ticket-heading", "steps-heading", "matched-heading", "days-heading", "bumper-season-heading", "online-heading", "story-heading", "about-site-heading", "faq-heading", "kl-disclaimer-heading"]),
+];
+
 /**
  * KL site: the ticket checker leads the banner. Under it, today's draw: before its first prize
  * is out a card with the timer (or the live / postponed notice) and the labelled last result;
@@ -34,6 +44,7 @@ const KlHome = ({ data }: { data: HomeData }) => {
   const shown = todayDraw ?? last;
   const isYesterday = last?.draw_date === addDays(today, -1);
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <>
       <section className="hero">
         <div className="wrap">
@@ -86,6 +97,7 @@ const KlHome = ({ data }: { data: HomeData }) => {
         <KlDisclaimer />
       </div>
     </>
+    </ScreenTabs>
   );
 };
 
